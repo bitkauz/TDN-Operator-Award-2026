@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """TDN operator certificate prototype. Requires reportlab, pymupdf, pillow, fonttools."""
 from pathlib import Path
-import argparse, json, os, re
+import argparse, hashlib, json, os, re
 from datetime import date
 from reportlab.pdfgen import canvas
 from reportlab.lib.pagesizes import A4, landscape
@@ -20,8 +20,15 @@ G='#B28A38'; L='#105D91'; WHITE='#123252'; MUTED='#526678'; DARK='#F8FCFF'; RED=
 for name,filename in [('Body','Lato-Regular.ttf'),('Bold','Lato-Bold.ttf'),('Heavy','Lato-Heavy.ttf')]:
     pdfmetrics.registerFont(TTFont(name, str(Path(os.getenv('TDN_LATO_DIR','/usr/share/fonts/truetype/lato'))/filename)))
 
+def record_digest(d):
+    keys=("call","n","unique","days","bands","phone","cw","digital","special","stations","ranks")
+    payload={k:d[k] for k in keys}
+    payload["period"]="01.04.2026 – 30.06.2026"
+    return hashlib.sha256(json.dumps(payload,ensure_ascii=False,sort_keys=True,separators=(",",":")).encode("utf-8")).hexdigest()
+
 def create(d, output, *, final=False):
     c=canvas.Canvas(str(output),pagesize=(W,H)); c.setTitle('TDN Operator Award 2026 – '+d['call']+('' if final else ' – Testdiplom'))
+    c.setSubject("TDN-OPERATOR:"+record_digest(d)+":"+str(d.get("date","–")))
     def rect(x,y,w,h,fill,stroke=None,r=0,sw=0.8):
         c.setFillColor(HexColor(fill)); c.setStrokeColor(HexColor(stroke or fill)); c.setLineWidth(sw)
         if r:c.roundRect(x,H-y-h,w,h,r,fill=1,stroke=bool(stroke))
@@ -41,7 +48,7 @@ def create(d, output, *, final=False):
         allura=os.getenv('TDN_ALLURA_FONT')
         if allura and Path(allura).exists():
             if 'Allura' not in pdfmetrics.getRegisteredFontNames():pdfmetrics.registerFont(TTFont('Allura',allura))
-            txt(s,x,y,size,'Allura',L);return
+            txt(s,x,y,size,'Allura',L,maxw=246);return
         fontpath=Path('/usr/share/fonts/opentype/urw-base35/Z003-MediumItalic.otf')
         if not fontpath.exists():txt(s,x,y,size,'Times-Italic',L);return
         ft=FTFont(fontpath); gs=ft.getGlyphSet(); cmap=ft.getBestCmap(); scale=size/ft['head'].unitsPerEm
