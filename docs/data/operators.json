@@ -1,6 +1,6 @@
 {
-  "version": "0.2.0",
-  "status": "provisional",
+  "version": "1.0.0",
+  "status": "approved",
   "period": "01.04.2026 – 30.06.2026",
   "total": 11262,
   "unassigned": 14,
@@ -426,5 +426,6 @@
         "special": 6
       }
     }
-  ]
+  ],
+  "issue_date": "2026-12-11"
 }

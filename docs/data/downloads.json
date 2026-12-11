@@ -1,5 +1,63 @@
 {
-  "version": "0.2.0",
-  "released": false,
-  "files": {}
+  "version": "1.0.0",
+  "released": true,
+  "issue_date": "2026-12-11",
+  "files": {
+    "DM5MA": {
+      "pdf": "diplomas/print/TDN-Operator-DM5MA.pdf",
+      "png": "diplomas/digital/TDN-Operator-DM5MA.png"
+    },
+    "DM5ME": {
+      "pdf": "diplomas/print/TDN-Operator-DM5ME.pdf",
+      "png": "diplomas/digital/TDN-Operator-DM5ME.png"
+    },
+    "DK7AC": {
+      "pdf": "diplomas/print/TDN-Operator-DK7AC.pdf",
+      "png": "diplomas/digital/TDN-Operator-DK7AC.png"
+    },
+    "DL6ABB": {
+      "pdf": "diplomas/print/TDN-Operator-DL6ABB.pdf",
+      "png": "diplomas/digital/TDN-Operator-DL6ABB.png"
+    },
+    "DG1HR": {
+      "pdf": "diplomas/print/TDN-Operator-DG1HR.pdf",
+      "png": "diplomas/digital/TDN-Operator-DG1HR.png"
+    },
+    "DK5OA": {
+      "pdf": "diplomas/print/TDN-Operator-DK5OA.pdf",
+      "png": "diplomas/digital/TDN-Operator-DK5OA.png"
+    },
+    "DL3LAR": {
+      "pdf": "diplomas/print/TDN-Operator-DL3LAR.pdf",
+      "png": "diplomas/digital/TDN-Operator-DL3LAR.png"
+    },
+    "DM5CB": {
+      "pdf": "diplomas/print/TDN-Operator-DM5CB.pdf",
+      "png": "diplomas/digital/TDN-Operator-DM5CB.png"
+    },
+    "DA6SB": {
+      "pdf": "diplomas/print/TDN-Operator-DA6SB.pdf",
+      "png": "diplomas/digital/TDN-Operator-DA6SB.png"
+    },
+    "DO4ADK": {
+      "pdf": "diplomas/print/TDN-Operator-DO4ADK.pdf",
+      "png": "diplomas/digital/TDN-Operator-DO4ADK.png"
+    },
+    "DL1MER": {
+      "pdf": "diplomas/print/TDN-Operator-DL1MER.pdf",
+      "png": "diplomas/digital/TDN-Operator-DL1MER.png"
+    },
+    "DA1BB": {
+      "pdf": "diplomas/print/TDN-Operator-DA1BB.pdf",
+      "png": "diplomas/digital/TDN-Operator-DA1BB.png"
+    },
+    "DO1DPL": {
+      "pdf": "diplomas/print/TDN-Operator-DO1DPL.pdf",
+      "png": "diplomas/digital/TDN-Operator-DO1DPL.png"
+    },
+    "DG1ACZ": {
+      "pdf": "diplomas/print/TDN-Operator-DG1ACZ.pdf",
+      "png": "diplomas/digital/TDN-Operator-DG1ACZ.png"
+    }
+  }
 }
