@@ -27,3 +27,24 @@ Vor Veröffentlichung Auswertungszeitraum, Operator-Zuordnungen, Logo-/Motivnutz
 ### Änderung v0.2.1
 
 H73-Logo im Diplomkopf um rund 42 % vergrößert. Die Website bleibt unverändert auf v0.2.0.
+
+
+## v1.0.0-RC2 – Technische Freigabevorbereitung
+
+Das Layout v0.2.1 ist gestalterisch freigegeben und bleibt unverändert. Die Freigabe der Auswertung, der Grafik-/Logonutzung und das tatsächliche Ausstellungsdatum sind davon getrennt. Es wurden noch keine finalen Diplome veröffentlicht.
+
+- `tools/setup_allura.py`: bezieht die unveränderte Allura-Schrift und OFL-Lizenz aus Google Fonts über festgelegte Git-Blob-IDs und prüft die Integrität. Die Schriftdatei wird nur lokal abgelegt.
+- `tools/prepare_drafts.py`: prüft die aggregierte Rangliste und erstellt die vollständigen 14 Generator-Datensätze.
+- `generator/generate.py`: Standard bleibt Testmodus. Finalmodus erfordert Allura, explizite Bestätigung von Daten und Bildrechten sowie ein gültiges Ausstellungsdatum.
+- `tools/stage_release.py`: prüft den vollständigen finalen Satz (A4 quer, keine Testkennzeichnung, Allura eingebettet, PDF/PNG-Pixelgleichheit und 300 dpi), legt ein lokales Bereitstellungspaket mit SHA-256-Prüfsummen und Downloadmanifest an. Kein automatischer Upload.
+
+### Ablauf nach ausdrücklicher Freigabe
+
+1. Lokale Grafikdateien wie bisher bereitstellen und Python-Abhängigkeiten installieren.
+2. `python tools/setup_allura.py .local/fonts` ausführen und die Umgebungsvariable `TDN_ALLURA_FONT` auf die ausgegebene TTF-Datei setzen.
+3. `python tools/prepare_drafts.py docs/data/operators.json .local/operators.json` ausführen.
+4. Eine Kopie der nachweislich freigegebenen Rangliste in `.local/approved-ranking.json` anlegen und dort `status: "approved"` setzen. Bei Änderungen der Daten die Generator-Eingabedaten erneut aus dieser Kopie erzeugen.
+5. `python generator/generate.py .local/operators.json .local/final --final --issue-date YYYY-MM-DD --approved-data --approved-assets` ausführen (Datum durch das bestätigte Ausstellungsdatum ersetzen).
+6. `python tools/stage_release.py .local/final .local/approved-ranking.json .local/staging` ausführen. Die geprüften Dateien anschließend gemeinsam nach `docs/` übernehmen und auf GitHub Pages veröffentlichen.
+
+**Prüfstatus RC1:** Alle 14 vorhandenen PDF/PNG-Paare lokal auf A4-Format, Seitenanzahl, 3508 × 2481 Pixel, 300 dpi, Testkennzeichnung und pixelidentische PDF-Rasterung geprüft. 11.248 persönlich zugeordnete QSOs plus 14 ohne Operator ergeben 11.262 QSOs im angesetzten Zeitraum. Der neue RC2-Finalmodus wurde noch nicht mit Allura ausgeführt, da der lokale Font-Download in der Arbeitsumgebung nicht möglich war.
