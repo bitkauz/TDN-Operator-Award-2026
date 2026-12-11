@@ -1,3 +1,3 @@
-# Lokale Grafiken
+# Freigegebene Grafiken
 
-Für die Testgenerierung aus dem lokalen v0.2.0-Paket die vier Dateien `darc.png`, `h73.png`, `lion.png`, `skyline.png` in diesen Ordner kopieren. Keine dieser Grafiken ist zur Veröffentlichung freigegeben. Keine nachgezeichneten Wappen oder Signets verwenden.
+Die vier unveränderten Dateien des Layouts v0.2.1 sind für die Veröffentlichung des Operator Award 2026 freigegeben. Die SHA-256-Prüfsummen stehen in `release/approval.json`. Die Logos sind Originaldateien; die historischen Stadtmotive sind Rasterillustrationen. Keine zusätzlichen Wappen oder offiziellen Signets verwenden.

@@ -1,0 +1,15 @@
+{
+  "version": "1.0.0",
+  "issue_date": "2026-12-11",
+  "period": "01.04.2026 – 30.06.2026",
+  "approved_data": true,
+  "approved_assets": true,
+  "approved_publication": true,
+  "ranking_source_git_blob": "2304e1ed89c2c2ebf71d2e4e486a61910893daa7",
+  "asset_sha256": {
+    "darc.png": "e4fe435fb9b75f6f9556613064b484846c8d897f7c51ae43cf8133c05652f166",
+    "h73.png": "f42bfe0d0eab6248c82e4bac2e807614a52e0d1c9a5fb7a3e85b92e9fc1e9423",
+    "lion.png": "9eeec8f85ac645547972b24ff43e6bd917054e490b68b6b13db5c402c2fd48df",
+    "skyline.png": "22ac979b0d5ed3f0eae572d352fc1719f18c7847ee400efe11acb36e397b9c49"
+  }
+}

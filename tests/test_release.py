@@ -18,7 +18,9 @@ def run(*args, expect=True, env=None):
 
 def main():
     dataset=json.loads((ROOT/"docs/data/operators.json").read_text(encoding="utf-8"))
-    assert dataset["status"]=="provisional"
+    assert dataset["status"] in ("provisional","approved")
+    dataset["status"]="provisional"
+    dataset.pop("issue_date",None)
     assert len(dataset["operators"])==14
     assert dataset["total"]==11262
     with tempfile.TemporaryDirectory() as td:

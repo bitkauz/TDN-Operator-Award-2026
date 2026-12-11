@@ -57,3 +57,7 @@ Das Layout v0.2.1 ist gestalterisch freigegeben und bleibt unverändert. Die Fre
 - Website v0.3.0: Downloads nur bei bestätigter Rangliste, freigegebenem Manifest und identischem Ausstellungsdatum.
 - GitHub Actions führt einen vollständigen Testlauf mit 14 synthetischen Grafik-Platzhalter-Diplomen und der originalen Allura-Schrift aus, prüft die PDF/PNG-Paare und testet die Sperren für fehlende Freigaben, falsches Datum, abweichende Daten und fehlende Dateien. Es erfolgt kein Upload von Diplomen, Logos oder Schriftdateien.
 - Die Produktionsfreigaben bleiben offen. Ausstellungsdatum 11.12.2026 ist bislang ein Vorschlag. Die automatisierten Tests bestätigen nicht die Rechte an Grafiken oder die offizielle Gültigkeit der Rangliste.
+
+## Produktionsfreigabe 11.12.2026
+
+Die Award-Leitung hat die Auswertung (01.04.–30.06.2026), die Nutzung der vier Bilddateien sowie die öffentliche Bereitstellung aller 14 Diplome bestätigt. Ausstellungsdatum ist verbindlich der 11.12.2026. Die exakten Quellstände und Prüfsummen sind in `release/approval.json` hinterlegt. Die Produktions-Action erzeugt die PDFs und PNGs mit Allura, prüft sie und übernimmt alle 28 Dateien samt Downloadmanifest in einem Commit. Die Version v1.0.0 wird erst bei erfolgreicher Veröffentlichung der Dateien getaggt. GitHub Pages muss separat erreichbar sein; bei branchbasierter Bereitstellung kann nach einem Actions-Commit ein weiterer Push erforderlich sein.
