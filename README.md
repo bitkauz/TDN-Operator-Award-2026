@@ -43,8 +43,17 @@ Das Layout v0.2.1 ist gestalterisch freigegeben und bleibt unverändert. Die Fre
 1. Lokale Grafikdateien wie bisher bereitstellen und Python-Abhängigkeiten installieren.
 2. `python tools/setup_allura.py .local/fonts` ausführen und die Umgebungsvariable `TDN_ALLURA_FONT` auf die ausgegebene TTF-Datei setzen.
 3. `python tools/prepare_drafts.py docs/data/operators.json .local/operators.json` ausführen.
-4. Eine Kopie der nachweislich freigegebenen Rangliste in `.local/approved-ranking.json` anlegen und dort `status: "approved"` setzen. Bei Änderungen der Daten die Generator-Eingabedaten erneut aus dieser Kopie erzeugen.
+4. Eine Kopie der nachweislich freigegebenen Rangliste in `.local/approved-ranking.json` anlegen und dort `status: "approved"` und `issue_date: "YYYY-MM-DD"` (bestätigtes Ausstellungsdatum im ISO-Format) setzen. Bei Änderungen der Daten die Generator-Eingabedaten erneut aus dieser Kopie erzeugen.
 5. `python generator/generate.py .local/operators.json .local/final --final --issue-date YYYY-MM-DD --approved-data --approved-assets` ausführen (Datum durch das bestätigte Ausstellungsdatum ersetzen).
 6. `python tools/stage_release.py .local/final .local/approved-ranking.json .local/staging` ausführen. Die geprüften Dateien anschließend gemeinsam nach `docs/` übernehmen und auf GitHub Pages veröffentlichen.
 
 **Prüfstatus RC1:** Alle 14 vorhandenen PDF/PNG-Paare lokal auf A4-Format, Seitenanzahl, 3508 × 2481 Pixel, 300 dpi, Testkennzeichnung und pixelidentische PDF-Rasterung geprüft. 11.248 persönlich zugeordnete QSOs plus 14 ohne Operator ergeben 11.262 QSOs im angesetzten Zeitraum. Der neue RC2-Finalmodus wurde noch nicht mit Allura ausgeführt, da der lokale Font-Download in der Arbeitsumgebung nicht möglich war.
+
+
+## v1.0.0-RC3 – Konsistenz und automatisierte Tests
+
+- Das freigegebene Layout v0.2.1 bleibt unverändert. Die Allura-Unterschrift wird bei Bedarf auf die vorhandene Breite eingepasst.
+- Generator und Releaseprüfung vergleichen pro Operator einen SHA-256-Fingerabdruck der verwendeten Ranglistendaten, den Auswertungszeitraum und das gemeinsame Ausstellungsdatum. Bei Abweichung wird die Bereitstellung abgebrochen.
+- Website v0.3.0: Downloads nur bei bestätigter Rangliste, freigegebenem Manifest und identischem Ausstellungsdatum.
+- GitHub Actions führt einen vollständigen Testlauf mit 14 synthetischen Grafik-Platzhalter-Diplomen und der originalen Allura-Schrift aus, prüft die PDF/PNG-Paare und testet die Sperren für fehlende Freigaben, falsches Datum, abweichende Daten und fehlende Dateien. Es erfolgt kein Upload von Diplomen, Logos oder Schriftdateien.
+- Die Produktionsfreigaben bleiben offen. Ausstellungsdatum 11.12.2026 ist bislang ein Vorschlag. Die automatisierten Tests bestätigen nicht die Rechte an Grafiken oder die offizielle Gültigkeit der Rangliste.
