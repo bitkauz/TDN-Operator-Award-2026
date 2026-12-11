@@ -1,0 +1,132 @@
+[
+  {
+    "call": "DM5MA",
+    "n": 3885,
+    "phone": 1287,
+    "cw": 400,
+    "digital": 2198,
+    "special": 0,
+    "modes": {
+      "FT8": 2125,
+      "FT4": 72,
+      "FM": 1073,
+      "CW": 400,
+      "SSB": 214,
+      "FT2": 1
+    },
+    "unique": 2004,
+    "days": 79,
+    "bands": 14,
+    "stations": [
+      "DA1E",
+      "DM5MA"
+    ],
+    "ranks": {
+      "n": 1,
+      "unique": 1,
+      "days": 1,
+      "phone": 1,
+      "cw": 2,
+      "digital": 1,
+      "special": null
+    },
+    "date": "11.12.2026"
+  },
+  {
+    "call": "DM5ME",
+    "n": 2675,
+    "phone": 881,
+    "cw": 4,
+    "digital": 1790,
+    "special": 0,
+    "modes": {
+      "FT8": 1631,
+      "FT4": 159,
+      "SSB": 7,
+      "FM": 874,
+      "CW": 4
+    },
+    "unique": 1521,
+    "days": 64,
+    "bands": 14,
+    "stations": [
+      "DL0BV",
+      "DM5ME"
+    ],
+    "ranks": {
+      "n": 2,
+      "unique": 2,
+      "days": 2,
+      "phone": 2,
+      "cw": 7,
+      "digital": 2,
+      "special": null
+    },
+    "date": "11.12.2026"
+  },
+  {
+    "call": "DK7AC",
+    "n": 1485,
+    "phone": 24,
+    "cw": 198,
+    "digital": 1263,
+    "special": 0,
+    "modes": {
+      "FT8": 1262,
+      "FM": 18,
+      "CW": 198,
+      "RTTY": 1,
+      "SSB": 1,
+      "USB": 5
+    },
+    "unique": 1006,
+    "days": 50,
+    "bands": 12,
+    "stations": [
+      "DK0CD",
+      "DK7AC",
+      "DL0BV"
+    ],
+    "ranks": {
+      "n": 3,
+      "unique": 3,
+      "days": 3,
+      "phone": 9,
+      "cw": 3,
+      "digital": 3,
+      "special": null
+    },
+    "date": "11.12.2026"
+  },
+  {
+    "call": "DM5CB",
+    "n": 291,
+    "phone": 17,
+    "cw": 0,
+    "digital": 274,
+    "special": 291,
+    "modes": {
+      "FT8": 270,
+      "MFSK": 4,
+      "SSB": 5,
+      "USB": 10,
+      "LSB": 2
+    },
+    "unique": 252,
+    "days": 11,
+    "bands": 8,
+    "stations": [
+      "DL26TDN"
+    ],
+    "ranks": {
+      "n": 8,
+      "unique": 6,
+      "days": 10,
+      "phone": 11,
+      "cw": null,
+      "digital": 5,
+      "special": 1
+    },
+    "date": "11.12.2026"
+  }
+]
