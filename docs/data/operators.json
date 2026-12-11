@@ -1,0 +1,430 @@
+{
+  "version": "0.2.0",
+  "status": "provisional",
+  "period": "01.04.2026 – 30.06.2026",
+  "total": 11262,
+  "unassigned": 14,
+  "outside": 152,
+  "operators": [
+    {
+      "call": "DM5MA",
+      "n": 3885,
+      "phone": 1287,
+      "cw": 400,
+      "digital": 2198,
+      "special": 0,
+      "modes": {
+        "FT8": 2125,
+        "FT4": 72,
+        "FM": 1073,
+        "CW": 400,
+        "SSB": 214,
+        "FT2": 1
+      },
+      "unique": 2004,
+      "days": 79,
+      "bands": 14,
+      "stations": [
+        "DA1E",
+        "DM5MA"
+      ],
+      "ranks": {
+        "n": 1,
+        "unique": 1,
+        "days": 1,
+        "phone": 1,
+        "cw": 2,
+        "digital": 1,
+        "special": null
+      }
+    },
+    {
+      "call": "DM5ME",
+      "n": 2675,
+      "phone": 881,
+      "cw": 4,
+      "digital": 1790,
+      "special": 0,
+      "modes": {
+        "FT8": 1631,
+        "FT4": 159,
+        "SSB": 7,
+        "FM": 874,
+        "CW": 4
+      },
+      "unique": 1521,
+      "days": 64,
+      "bands": 14,
+      "stations": [
+        "DL0BV",
+        "DM5ME"
+      ],
+      "ranks": {
+        "n": 2,
+        "unique": 2,
+        "days": 2,
+        "phone": 2,
+        "cw": 7,
+        "digital": 2,
+        "special": null
+      }
+    },
+    {
+      "call": "DK7AC",
+      "n": 1485,
+      "phone": 24,
+      "cw": 198,
+      "digital": 1263,
+      "special": 0,
+      "modes": {
+        "FT8": 1262,
+        "FM": 18,
+        "CW": 198,
+        "RTTY": 1,
+        "SSB": 1,
+        "USB": 5
+      },
+      "unique": 1006,
+      "days": 50,
+      "bands": 12,
+      "stations": [
+        "DK0CD",
+        "DK7AC",
+        "DL0BV"
+      ],
+      "ranks": {
+        "n": 3,
+        "unique": 3,
+        "days": 3,
+        "phone": 9,
+        "cw": 3,
+        "digital": 3,
+        "special": null
+      }
+    },
+    {
+      "call": "DL6ABB",
+      "n": 995,
+      "phone": 14,
+      "cw": 865,
+      "digital": 116,
+      "special": 21,
+      "modes": {
+        "A1A": 1,
+        "CW": 864,
+        "FM": 14,
+        "RTTY": 116
+      },
+      "unique": 802,
+      "days": 46,
+      "bands": 10,
+      "stations": [
+        "DL0BV",
+        "DL26TDN",
+        "DL6ABB"
+      ],
+      "ranks": {
+        "n": 4,
+        "unique": 4,
+        "days": 4,
+        "phone": 12,
+        "cw": 1,
+        "digital": 7,
+        "special": 5
+      }
+    },
+    {
+      "call": "DG1HR",
+      "n": 524,
+      "phone": 84,
+      "cw": 0,
+      "digital": 440,
+      "special": 0,
+      "modes": {
+        "FT8": 398,
+        "USB": 44,
+        "MFSK": 42,
+        "SSB": 40
+      },
+      "unique": 346,
+      "days": 31,
+      "bands": 10,
+      "stations": [
+        "DG1HR",
+        "DL0E"
+      ],
+      "ranks": {
+        "n": 5,
+        "unique": 5,
+        "days": 5,
+        "phone": 7,
+        "cw": null,
+        "digital": 4,
+        "special": null
+      }
+    },
+    {
+      "call": "DK5OA",
+      "n": 309,
+      "phone": 303,
+      "cw": 6,
+      "digital": 0,
+      "special": 188,
+      "modes": {
+        "USB": 48,
+        "SSB": 156,
+        "LSB": 99,
+        "CW": 6
+      },
+      "unique": 178,
+      "days": 6,
+      "bands": 3,
+      "stations": [
+        "DK0CD",
+        "DK5OA",
+        "DL26TDN"
+      ],
+      "ranks": {
+        "n": 6,
+        "unique": 8,
+        "days": 11,
+        "phone": 3,
+        "cw": 6,
+        "digital": null,
+        "special": 2
+      }
+    },
+    {
+      "call": "DL3LAR",
+      "n": 302,
+      "phone": 250,
+      "cw": 52,
+      "digital": 0,
+      "special": 27,
+      "modes": {
+        "FM": 2,
+        "LSB": 51,
+        "USB": 14,
+        "SSB": 183,
+        "CW": 52
+      },
+      "unique": 142,
+      "days": 6,
+      "bands": 8,
+      "stations": [
+        "DL0BV",
+        "DL26TDN",
+        "DL3LAR"
+      ],
+      "ranks": {
+        "n": 7,
+        "unique": 9,
+        "days": 11,
+        "phone": 4,
+        "cw": 5,
+        "digital": null,
+        "special": 4
+      }
+    },
+    {
+      "call": "DM5CB",
+      "n": 291,
+      "phone": 17,
+      "cw": 0,
+      "digital": 274,
+      "special": 291,
+      "modes": {
+        "FT8": 270,
+        "MFSK": 4,
+        "SSB": 5,
+        "USB": 10,
+        "LSB": 2
+      },
+      "unique": 252,
+      "days": 11,
+      "bands": 8,
+      "stations": [
+        "DL26TDN"
+      ],
+      "ranks": {
+        "n": 8,
+        "unique": 6,
+        "days": 10,
+        "phone": 11,
+        "cw": null,
+        "digital": 5,
+        "special": 1
+      }
+    },
+    {
+      "call": "DA6SB",
+      "n": 235,
+      "phone": 194,
+      "cw": 0,
+      "digital": 41,
+      "special": 154,
+      "modes": {
+        "FM": 32,
+        "FT4": 2,
+        "FT8": 39,
+        "USB": 70,
+        "SSB": 92
+      },
+      "unique": 128,
+      "days": 17,
+      "bands": 5,
+      "stations": [
+        "DA6SB",
+        "DL0BV",
+        "DL0E",
+        "DL26TDN"
+      ],
+      "ranks": {
+        "n": 9,
+        "unique": 11,
+        "days": 7,
+        "phone": 5,
+        "cw": null,
+        "digital": 9,
+        "special": 3
+      }
+    },
+    {
+      "call": "DO4ADK",
+      "n": 210,
+      "phone": 78,
+      "cw": 0,
+      "digital": 132,
+      "special": 0,
+      "modes": {
+        "SSB": 68,
+        "FT8": 132,
+        "USB": 10
+      },
+      "unique": 185,
+      "days": 21,
+      "bands": 6,
+      "stations": [
+        "DO4ADK"
+      ],
+      "ranks": {
+        "n": 10,
+        "unique": 7,
+        "days": 6,
+        "phone": 8,
+        "cw": null,
+        "digital": 6,
+        "special": null
+      }
+    },
+    {
+      "call": "DL1MER",
+      "n": 142,
+      "phone": 123,
+      "cw": 0,
+      "digital": 19,
+      "special": 0,
+      "modes": {
+        "SSB": 123,
+        "FT8": 19
+      },
+      "unique": 132,
+      "days": 15,
+      "bands": 3,
+      "stations": [
+        "DK0CD",
+        "DL1MER"
+      ],
+      "ranks": {
+        "n": 11,
+        "unique": 10,
+        "days": 8,
+        "phone": 6,
+        "cw": null,
+        "digital": 10,
+        "special": null
+      }
+    },
+    {
+      "call": "DA1BB",
+      "n": 105,
+      "phone": 0,
+      "cw": 105,
+      "digital": 0,
+      "special": 0,
+      "modes": {
+        "CW": 105
+      },
+      "unique": 101,
+      "days": 14,
+      "bands": 4,
+      "stations": [
+        "DA1BB"
+      ],
+      "ranks": {
+        "n": 12,
+        "unique": 12,
+        "days": 9,
+        "phone": null,
+        "cw": 4,
+        "digital": null,
+        "special": null
+      }
+    },
+    {
+      "call": "DO1DPL",
+      "n": 67,
+      "phone": 0,
+      "cw": 0,
+      "digital": 67,
+      "special": 0,
+      "modes": {
+        "FT8": 67
+      },
+      "unique": 58,
+      "days": 3,
+      "bands": 3,
+      "stations": [
+        "DO1DPL"
+      ],
+      "ranks": {
+        "n": 13,
+        "unique": 13,
+        "days": 14,
+        "phone": null,
+        "cw": null,
+        "digital": 8,
+        "special": null
+      }
+    },
+    {
+      "call": "DG1ACZ",
+      "n": 23,
+      "phone": 23,
+      "cw": 0,
+      "digital": 0,
+      "special": 5,
+      "modes": {
+        "FM": 6,
+        "SSB": 17
+      },
+      "unique": 23,
+      "days": 5,
+      "bands": 2,
+      "stations": [
+        "DG1ACZ",
+        "DL0E",
+        "DL26TDN"
+      ],
+      "ranks": {
+        "n": 14,
+        "unique": 14,
+        "days": 13,
+        "phone": 10,
+        "cw": null,
+        "digital": null,
+        "special": 6
+      }
+    }
+  ]
+}
