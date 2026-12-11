@@ -1,0 +1,4 @@
+generator/assets/*.png
+generator/output/
+__pycache__/
+.venv/
