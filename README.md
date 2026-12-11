@@ -2,7 +2,7 @@
 
 Anerkennungsdiplome für die Funkoperatoren des Amateurfunk-Award-Projekts zum Tag der Niedersachsen 2026 in Braunschweig.
 
-## v0.2.0 – Teststand
+## v0.2.1 – Teststand
 
 Helles Blau/Weiß/Gold, Titel „Operator Award“, neutraler Schriftzug „Tag der Niedersachsen 2026 – Braunschweig“, Original-Logos DARC/H73 nach Freigabe, historische Burglöwen-Illustration und Stadt-/Antennenmotiv. Keine Hoheitszeichen, keine nachgebildeten Signets, keine schwarz-rot-goldenen Schmuckelemente, kein QR-Code. DIN A4 quer; PDF und PNG mit 300 dpi; identisches Design. Unterschrift Chris R. Brose, DM5CB (Allura vorgesehen, lokal noch Ersatzschrift). Gold/Silber/Bronze und tatsächliche Kategoriesiege werden dynamisch ausgewiesen.
 
@@ -23,3 +23,7 @@ Quelle: [QSL-Auswertung](https://github.com/bitkauz/QSL-Auswertung/blob/main/qso
 ## Freigabe
 
 Vor Veröffentlichung Auswertungszeitraum, Operator-Zuordnungen, Logo-/Motivnutzung, Unterschrift und Ausstellungsdatum bestätigen. Danach alle Diplome final erzeugen, hochladen und Downloadmanifest aktualisieren. Bis dahin bleibt die Rangliste vorläufig.
+
+### Änderung v0.2.1
+
+H73-Logo im Diplomkopf um rund 42 % vergrößert. Die Website bleibt unverändert auf v0.2.0.
