@@ -1,0 +1,28 @@
+name: Operator Award verification
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y fonts-lato
+      - run: python -m pip install -r generator/requirements.txt
+      - run: python tools/setup_allura.py .local/fonts
+      - run: python -m compileall -q generator tools tests
+      - name: Test full release locally with synthetic artwork
+        env:
+          TDN_ALLURA_FONT: ${{ github.workspace }}/.local/fonts/Allura-Regular.ttf
+        run: python tests/test_release.py
+      - name: Check JavaScript syntax
+        run: |
+          python -c "from pathlib import Path; s=Path('docs/index.html').read_text(); Path('/tmp/operator-pages.js').write_text(s.split('<script>',1)[1].split('</script>',1)[0])"
+          node --check /tmp/operator-pages.js
