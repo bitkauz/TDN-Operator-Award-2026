@@ -1,27 +1,25 @@
 # TDN Operator Award 2026
 
-Anerkennungsdiplome für die Funkoperatoren des Tag der Niedersachsen Award 2026 in Braunschweig.
+Anerkennungsdiplome für die Funkoperatoren des Amateurfunk-Award-Projekts zum Tag der Niedersachsen 2026 in Braunschweig.
 
-## Status: Entwurf 0.1.0
+## v0.2.0 – Teststand
 
-Noch keine Freigabe zur Veröffentlichung. Datenquelle: [QSL-Auswertung](https://github.com/bitkauz/QSL-Auswertung/blob/main/qsos.json). Vorläufiger Auswertungszeitraum 01.04.–30.06.2026 (UTC). 11.262 QSOs im Zeitraum, 14 ohne Operator, 14 identifizierte Operatoren. 152 Datensätze außerhalb des Zeitraums ausgeschlossen. Ranglisten nach Anzahl, gleiche Werte erhalten denselben Rang; Nullwerte in Einzelkategorien ohne Rang. Gegenstationen nach eindeutigem, normalisiertem Rufzeichen, Bänder ohne leere Werte, Groß-/Kleinschreibung vereinheitlicht. Sprechfunk: FM, SSB, USB, LSB; CW: CW, A1A; Digital: FT8, FT4, FT2, MFSK, RTTY, PSK.
+Helles Blau/Weiß/Gold, Titel „Operator Award“, neutraler Schriftzug „Tag der Niedersachsen 2026 – Braunschweig“, Original-Logos DARC/H73 nach Freigabe, historische Burglöwen-Illustration und Stadt-/Antennenmotiv. Keine Hoheitszeichen, keine nachgebildeten Signets, keine schwarz-rot-goldenen Schmuckelemente, kein QR-Code. DIN A4 quer; PDF und PNG mit 300 dpi; identisches Design. Unterschrift Chris R. Brose, DM5CB (Allura vorgesehen, lokal noch Ersatzschrift). Gold/Silber/Bronze und tatsächliche Kategoriesiege werden dynamisch ausgewiesen.
 
-## Designentscheidungen
+## GitHub Pages
 
-- DIN A4 quer, PDF und PNG (300 dpi), identisches Design.
-- Modern, regional, Schwarz/Rot/Gold; Braunschweiger Skyline, historische Burglöwen-Illustration und Antennen. Keine Stadt-/Landeswappen oder nachgebildeten offiziellen Signets.
-- Originale H73- und DARC-Logos nur nach bestätigter Freigabe. TDN als neutraler Schriftzug.
-- Deutsch; Titel TDN Operator Award 2026.
-- Rufzeichen, QSOs, Gegenstationen, Funktage, Bänder, Stationsrufzeichen, Betriebsarten und Platzierungen.
-- Gold/Silber/Bronze für Gesamtplätze 1–3, Abzeichen nur für tatsächlich erreichte Kategoriesiege.
-- Dankestext, Auswertungszeitraum, Ausstellungsdatum; typografische Unterschrift Chris R. Brose, DM5CB (Allura), Award-Leitung.
-- Kein QR-Code und keine Verifikations-ID vorgesehen.
+In [Settings → Pages](https://github.com/bitkauz/TDN-Operator-Award-2026/settings/pages) „Deploy from a branch“ wählen, Branch `main`, Ordner `/docs` und speichern. Die erwartete URL lautet https://bitkauz.github.io/TDN-Operator-Award-2026/ . Die Aktivierung muss im Repository erfolgen.
 
-## Nächste Schritte
+`docs/index.html` enthält die mobile Rangliste, Rufzeichensuche, Kategorien, Siegertreppchen und separate Downloadlinks. `docs/data/operators.json` enthält nur aggregierte Operator-Statistiken. `docs/data/downloads.json` ist die Freigabeliste. PDF nach `docs/diplomas/print/`, PNG nach `docs/diplomas/digital/`; siehe [Veröffentlichungsanleitung](docs/diplomas/README.md). Derzeit keine Diplome öffentlich freigegeben.
 
-1. Testvorlage mit realen Daten prüfen und grafische Motive sowie Logonutzung freigeben.
-2. Generator und freigegebene Assets versionieren.
-3. Auswertungszeitraum, Zuordnungen und Rangliste bestätigen.
-4. Finale Diplome generieren und erst nach Freigabe veröffentlichen.
+## Generator
 
-Die öffentlichen Repository-Dateien enthalten zunächst keine Logo-Assets oder Diplome.
+`python -m pip install -r generator/requirements.txt` und `python generator/generate.py` erzeugen vier Testdiplome (DM5CB, DM5MA, DM5ME, DK7AC), sobald die lokalen Grafiken in `generator/assets/` liegen. `TDN_LATO_DIR` verweist auf Lato-Regular.ttf, Lato-Bold.ttf und Lato-Heavy.ttf; `TDN_ALLURA_FONT` optional auf eine separat bezogene Allura-TTF. Die Grafiken verbleiben bis zur Freigabe lokal; die Bildmotive sind Rasterillustrationen, keine Vektorgrafiken. Testausgaben sind nicht zur Veröffentlichung freigegeben.
+
+## Auswertung
+
+Quelle: [QSL-Auswertung](https://github.com/bitkauz/QSL-Auswertung/blob/main/qsos.json). Vorläufiger Zeitraum 01.04.–30.06.2026 (UTC): 11.262 QSOs, davon 14 ohne Operator; 152 außerhalb des Zeitraums ausgeschlossen. 14 identifizierte Operatoren. Ranglisten nach Anzahl, gleiche Werte erhalten denselben Rang; Nullwerte in Einzelkategorien ohne Rang. Gegenstationen und Bänder normalisiert, leere Werte ausgeschlossen. Sprechfunk: FM, SSB, USB, LSB; CW: CW, A1A; Digital: FT8, FT4, FT2, MFSK, RTTY, PSK. `python tools/aggregate.py qsos.json operators.json` erzeugt Generator-Eingabedaten.
+
+## Freigabe
+
+Vor Veröffentlichung Auswertungszeitraum, Operator-Zuordnungen, Logo-/Motivnutzung, Unterschrift und Ausstellungsdatum bestätigen. Danach alle Diplome final erzeugen, hochladen und Downloadmanifest aktualisieren. Bis dahin bleibt die Rangliste vorläufig.
