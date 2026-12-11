@@ -66,7 +66,7 @@ def create(d, output):
     ribbon([(W-11,43),(W-36,40),(W-60,23),(W-105,11),(W-70,11),(W-42,21),(W-26,32),(W-11,32)],'#0079B9')
     ribbon([(W-11,29),(W-35,27),(W-47,17),(W-66,11),(W-45,11),(W-29,17),(W-20,20),(W-11,20)],'#B9E3F8')
     rect(33,24,139,65,'#FFFFFF',r=6);img('darc.png',42,30,121,53)
-    rect(W-172,24,139,65,'#FFFFFF',r=6);img('h73.png',W-163,30,121,53)
+    rect(W-191,16,177,88,'#FFFFFF',r=6);img('h73.png',W-183,18,161,75)
     txt('Tag der Niedersachsen 2026',W/2,44,21,'Heavy',L,maxw=450)
     txt('B R A U N S C H W E I G',W/2,65,11,'Bold',WHITE)
     line(285,76,W-285,76)
