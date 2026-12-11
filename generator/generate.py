@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """TDN operator certificate prototype. Requires reportlab, pymupdf, pillow, fonttools."""
 from pathlib import Path
-import json, sys, os
+import argparse, json, os, re
+from datetime import date
 from reportlab.pdfgen import canvas
 from reportlab.lib.pagesizes import A4, landscape
 from reportlab.lib.colors import HexColor
@@ -19,8 +20,8 @@ G='#B28A38'; L='#105D91'; WHITE='#123252'; MUTED='#526678'; DARK='#F8FCFF'; RED=
 for name,filename in [('Body','Lato-Regular.ttf'),('Bold','Lato-Bold.ttf'),('Heavy','Lato-Heavy.ttf')]:
     pdfmetrics.registerFont(TTFont(name, str(Path(os.getenv('TDN_LATO_DIR','/usr/share/fonts/truetype/lato'))/filename)))
 
-def create(d, output):
-    c=canvas.Canvas(str(output),pagesize=(W,H)); c.setTitle('TDN Operator Award 2026 – '+d['call']+' – Testdiplom')
+def create(d, output, *, final=False):
+    c=canvas.Canvas(str(output),pagesize=(W,H)); c.setTitle('TDN Operator Award 2026 – '+d['call']+('' if final else ' – Testdiplom'))
     def rect(x,y,w,h,fill,stroke=None,r=0,sw=0.8):
         c.setFillColor(HexColor(fill)); c.setStrokeColor(HexColor(stroke or fill)); c.setLineWidth(sw)
         if r:c.roundRect(x,H-y-h,w,h,r,fill=1,stroke=bool(stroke))
@@ -110,12 +111,42 @@ def create(d, output):
     line(31,513,W-31,513)
     signature('Chris R. Brose, DM5CB',166,542,26)
     line(40,548,292,548,'#B28A38');txt('Award-Leitung · TDN Award 2026',166,560,8.5,'Bold');txt('DARC e. V. – OV Braunschweig H73',166,573,8.5,'Body',MUTED)
-    txt('AUSWERTUNGSZEITRAUM',W/2,534,8,'Bold',G);txt('01.04.2026 – 30.06.2026',W/2,550,13,'Bold');txt('Vorläufige Auswertung',W/2,566,8.5,'Body',MUTED)
-    txt('AUSSTELLUNGSDATUM',W-162,534,8,'Bold',G);txt(d.get('date','–'),W-162,550,13,'Bold');txt('TESTDIPLOM · NICHT FREIGEGEBEN',W-162,566,8.2,'Bold',MUTED)
+    txt('AUSWERTUNGSZEITRAUM',W/2,534,8,'Bold',G);txt('01.04.2026 – 30.06.2026',W/2,550,13,'Bold');txt('Vorläufige Auswertung' if not final else 'TDN Award 2026',W/2,566,8.5,'Body',MUTED)
+    txt('AUSSTELLUNGSDATUM',W-162,534,8,'Bold',G);txt(d.get('date','–'),W-162,550,13,'Bold');txt('TESTDIPLOM · NICHT FREIGEGEBEN' if not final else 'Operator Award 2026',W-162,566,8.2,'Bold',MUTED)
     c.showPage();c.save()
     doc=fitz.open(output);pix=doc[0].get_pixmap(dpi=300,alpha=False);pix.save(str(output.with_suffix('.png')));doc.close()
 
 if __name__=='__main__':
-    inp=Path(sys.argv[1]) if len(sys.argv)>1 else BASE/'operators.json'
-    out=Path(sys.argv[2]) if len(sys.argv)>2 else BASE/'output';out.mkdir(parents=True,exist_ok=True)
-    for d in json.loads(inp.read_text(encoding='utf-8')):create(d,out/('TDN-Operator-'+d['call']+'.pdf'))
+    p=argparse.ArgumentParser(description="Generate draft or explicitly approved operator diplomas.")
+    p.add_argument("input",type=Path,nargs="?",default=BASE/"operators.json")
+    p.add_argument("output",type=Path,nargs="?",default=BASE/"output")
+    p.add_argument("--final",action="store_true")
+    p.add_argument("--issue-date",help="ISO date YYYY-MM-DD")
+    p.add_argument("--approved-data",action="store_true")
+    p.add_argument("--approved-assets",action="store_true")
+    a=p.parse_args()
+    rows=json.loads(a.input.read_text(encoding="utf-8"))
+    if not isinstance(rows,list) or not rows:
+        p.error("Expected a nonempty operator array")
+    calls=[d["call"] for d in rows]
+    if len(calls)!=len(set(calls)) or any(not re.fullmatch(r"[A-Z0-9]+",v) for v in calls):
+        p.error("Invalid or duplicate operator callsign")
+    if a.final:
+        if not (a.approved_data and a.approved_assets and a.issue_date):
+            p.error("Final mode requires --approved-data, --approved-assets and --issue-date")
+        try:
+            issue=date.fromisoformat(a.issue_date).strftime("%d.%m.%Y")
+        except ValueError:
+            p.error("Invalid issue date (use YYYY-MM-DD)")
+        font=Path(os.getenv("TDN_ALLURA_FONT",""))
+        if not font.is_file():
+            p.error("Final mode requires TDN_ALLURA_FONT pointing to Allura-Regular.ttf")
+        with FTFont(font) as ft:
+            if not any(n.nameID in (1,16) and n.toUnicode().strip().lower()=="allura" for n in ft["name"].names):
+                p.error("Signature font is not Allura")
+        if a.output.exists() and any(a.output.iterdir()):
+            p.error("Final output directory must be empty")
+        rows=[{**d,"date":issue} for d in rows]
+    a.output.mkdir(parents=True,exist_ok=True)
+    for d in rows:
+        create(d,a.output/("TDN-Operator-"+d["call"]+".pdf"),final=a.final)
